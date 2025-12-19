@@ -1,0 +1,9 @@
+# PyCache
+*.pyc*
+
+# Source Dists
+dist/*
+
+# Codecov
+.coverage
+coverage.*
