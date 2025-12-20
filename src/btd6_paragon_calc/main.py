@@ -102,8 +102,8 @@ def calc_power(
     tower_production_power = pops_power + cash_generated_power
 
     # Total cash spent
-    manual_price_power = (paragon_price * 1.05) / 20000 * cash_to_spend
-    tower_price_power = paragon_price / 20000 * t4_tower_price
+    manual_price_power = (20000 / (paragon_price * 1.05))  * cash_to_spend
+    tower_price_power = (20000 / paragon_price) * t4_tower_price * t4_towers
     price_power = manual_price_power + tower_price_power
 
     # Existing Geraldo totems
@@ -144,17 +144,17 @@ def calc_power(
     click.echo("----------------------------")
     click.echo(f"Tier 5 sacrifice power: {math.floor(t5_power)}")
     click.echo(f"Geraldo totem power: {math.floor(totem_power)}")
-    click.echo("----------------")
+    click.echo("----------------------------")
     click.echo(
         f"Tier 4 and below sacrifice power: {math.floor(tower_production_power)}"
     )
     click.echo(f"Pops power: {math.floor(pops_power)}")
     click.echo(f"Cash generated power: {math.floor(cash_generated_power)}")
-    click.echo("----------------")
+    click.echo("----------------------------")
     click.echo(f"Cash spent power: {math.floor(price_power)}")
     click.echo(f"Tower cost power: {math.floor(tower_price_power)}")
     click.echo(f"Additional cash power: {math.floor(manual_price_power)}")
-    click.echo("----------")
+    click.echo("----------------------------")
 
     if degree < 100:
         click.echo()
